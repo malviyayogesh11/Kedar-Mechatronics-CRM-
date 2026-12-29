@@ -1,0 +1,6 @@
+{
+  "name": "Kedar Mechatronics CRM & Quotation Suite",
+  "description": "Official business management, CNC machine catalogue, customer inquiry, automated GST quotation, PDF/Excel/CSV export, and sales dashboard for Kedar Mechatronics (Ahmedabad, Gujarat).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

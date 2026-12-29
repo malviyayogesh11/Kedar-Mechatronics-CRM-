@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "Machine": {
+      "title": "Machine",
+      "description": "CNC machine model in the Kedar Mechatronics catalogue with technical specs and pricing.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "modelCode": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9\\-_\\s/]+$" },
+        "category": {
+          "type": "string",
+          "enum": ["Wood CNC Router", "Stone CNC Router", "Double Head CNC", "Rotary & Pillar CNC", "Temple & Statue CNC", "Accessories & Training"]
+        },
+        "workingArea": { "type": "string", "maxLength": 100 },
+        "spindlePower": { "type": "string", "maxLength": 100 },
+        "driveSystem": { "type": "string", "maxLength": 120 },
+        "controlSystem": { "type": "string", "maxLength": 120 },
+        "guideRails": { "type": "string", "maxLength": 120 },
+        "tableType": { "type": "string", "maxLength": 120 },
+        "basePrice": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "hsnCode": { "type": "string", "maxLength": 20 },
+        "warrantyMonths": { "type": "number" },
+        "leadTimeDays": { "type": "number" },
+        "imageKey": { "type": "string", "enum": ["wood", "stone", "double_head", "rotary", "factory", "custom"] },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "shortDescription": { "type": "string", "maxLength": 600 },
+        "applications": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "modelCode", "category", "workingArea", "spindlePower", "driveSystem", "controlSystem", "basePrice", "gstRate", "hsnCode", "warrantyMonths", "leadTimeDays", "imageKey", "shortDescription", "isActive", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Private customer inquiry submitted from the public website form or logged by admin.",
+      "type": "object",
+      "properties": {
+        "refNo": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[A-Z0-9\\-/]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "businessType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 20, "pattern": "^[0-9+\\-\\s()]+$" },
+        "email": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "gstNumber": { "type": "string", "maxLength": 20 },
+        "machineId": { "type": "string", "maxLength": 128 },
+        "machineName": { "type": "string", "maxLength": 140 },
+        "estimatedQuantity": { "type": "number" },
+        "budgetRange": { "type": "string", "maxLength": 80 },
+        "requirementDetails": { "type": "string", "maxLength": 2000 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "source": { "type": "string", "enum": ["website_form", "admin_entry"] },
+        "status": { "type": "string", "enum": ["new", "contacted", "quoted", "converted", "closed"] },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "quotationId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["refNo", "customerName", "companyName", "businessType", "phone", "city", "state", "machineName", "estimatedQuantity", "requirementDetails", "source", "status", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "CRM customer account managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "contactPerson": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "businessType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "whatsapp": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 120 },
+        "gstNumber": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "stateCode": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "sourceInquiryId": { "type": "string", "maxLength": 128 },
+        "totalInquiries": { "type": "number" },
+        "totalQuotations": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "contactPerson", "businessType", "phone", "city", "state", "createdAt", "updatedAt"]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Official GST quotation record created from inquiries or directly by admin.",
+      "type": "object",
+      "properties": {
+        "quoteNumber": { "type": "string", "minLength": 3, "maxLength": 50 },
+        "quoteDate": { "type": "string", "maxLength": 20 },
+        "validUntil": { "type": "string", "maxLength": 20 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "businessType": { "type": "string", "maxLength": 80 },
+        "customerPhone": { "type": "string", "maxLength": 20 },
+        "customerEmail": { "type": "string", "maxLength": 120 },
+        "customerAddress": { "type": "string", "maxLength": 300 },
+        "customerCity": { "type": "string", "maxLength": 80 },
+        "customerState": { "type": "string", "maxLength": 80 },
+        "customerGst": { "type": "string", "maxLength": 20 },
+        "inquiryId": { "type": "string", "maxLength": 128 },
+        "placeOfSupply": { "type": "string", "maxLength": 80 },
+        "supplyType": { "type": "string", "enum": ["intra", "inter"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "freightCharges": { "type": "number" },
+        "installationCharges": { "type": "number" },
+        "taxableAmount": { "type": "number" },
+        "cgstAmount": { "type": "number" },
+        "sgstAmount": { "type": "number" },
+        "igstAmount": { "type": "number" },
+        "totalTax": { "type": "number" },
+        "roundOff": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paymentTerms": { "type": "string", "maxLength": 1000 },
+        "deliveryTerms": { "type": "string", "maxLength": 600 },
+        "warrantyTerms": { "type": "string", "maxLength": 600 },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["draft", "sent", "negotiation", "approved", "rejected", "converted"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quoteNumber", "quoteDate", "validUntil", "customerName", "companyName", "customerPhone", "placeOfSupply", "supplyType", "items", "subtotal", "discountAmount", "freightCharges", "installationCharges", "taxableAmount", "cgstAmount", "sgstAmount", "igstAmount", "totalTax", "roundOff", "grandTotal", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Followup": {
+      "title": "Followup",
+      "description": "Scheduled customer follow-up tasks (call, WhatsApp, email, site visit, factory demo).",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "inquiryId": { "type": "string", "maxLength": 128 },
+        "quotationId": { "type": "string", "maxLength": 128 },
+        "quoteNumber": { "type": "string", "maxLength": 50 },
+        "type": { "type": "string", "enum": ["call", "whatsapp", "email", "site_visit", "factory_demo"] },
+        "scheduledDate": { "type": "string", "maxLength": 20 },
+        "scheduledTime": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "outcome": { "type": "string", "maxLength": 1000 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["pending", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "companyName", "phone", "type", "scheduledDate", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "PublicCompanySettings": {
+      "title": "PublicCompanySettings",
+      "description": "Publicly visible Kedar Mechatronics profile, address, contact, GSTIN, and quotation defaults.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "maxLength": 140 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phonePrimary": { "type": "string", "maxLength": 25 },
+        "phoneSecondary": { "type": "string", "maxLength": 25 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "website": { "type": "string", "maxLength": 120 },
+        "gstNumber": { "type": "string", "maxLength": 20 },
+        "addressLine1": { "type": "string", "maxLength": 200 },
+        "addressLine2": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 60 },
+        "state": { "type": "string", "maxLength": 60 },
+        "stateCode": { "type": "string", "maxLength": 10 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "defaultGstRate": { "type": "number" },
+        "defaultWarrantyMonths": { "type": "number" },
+        "defaultValidityDays": { "type": "number" },
+        "quotePrefix": { "type": "string", "maxLength": 20 },
+        "paymentTerms": { "type": "string", "maxLength": 1000 },
+        "deliveryTerms": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "email", "phonePrimary", "gstNumber", "city", "state", "stateCode", "defaultGstRate", "quotePrefix", "updatedAt"]
+    },
+    "BillingSettings": {
+      "title": "BillingSettings",
+      "description": "Private admin-only bank account details printed on generated PDF quotations.",
+      "type": "object",
+      "properties": {
+        "bankName": { "type": "string", "maxLength": 120 },
+        "accountHolder": { "type": "string", "maxLength": 140 },
+        "accountNumber": { "type": "string", "maxLength": 40 },
+        "ifscCode": { "type": "string", "maxLength": 20 },
+        "branchName": { "type": "string", "maxLength": 120 },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bankName", "accountHolder", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Allowlisted administrator UID for role-based access control.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/machines/{machineId}": {
+      "schema": { "$ref": "#/entities/Machine" },
+      "description": "Publicly readable CNC catalogue; admin-only price/spec writes."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer inquiries: public create-only; strictly admin-only read/list/update/delete."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Private customer records; admin-only."
+    },
+    "/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Quotation records and GST totals; admin-only."
+    },
+    "/followups/{followupId}": {
+      "schema": { "$ref": "#/entities/Followup" },
+      "description": "Customer follow-up schedule; admin-only."
+    },
+    "/settings/public": {
+      "schema": { "$ref": "#/entities/PublicCompanySettings" },
+      "description": "Public Kedar Mechatronics profile and contact details; admin-only write."
+    },
+    "/settings/billing": {
+      "schema": { "$ref": "#/entities/BillingSettings" },
+      "description": "Private bank/UPI settings for quotations; admin-only."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role allowlist managed by the bootstrapped primary admin."
+    }
+  }
+}
